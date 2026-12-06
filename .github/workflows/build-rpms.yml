@@ -18,13 +18,15 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install RPM and other build tools
-        run: dnf install -y coreutils gawk just rpm-build rpmdevtools spectool systemd-rpm-macros
+        run: dnf install -y just rpm-build rpmdevtools spectool
 
       - name: Set up RPM build tree
         run: rpmdev-setuptree
 
       - name: Build SRPM
-        run: just srpm
+        run: |
+          just build-dep-rocky
+          just srpm
 
       - name: Upload SRPM
         uses: actions/upload-artifact@v7

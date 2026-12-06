@@ -16,3 +16,6 @@ srpm: verify
 
 build: verify
   rpmbuild -ba {{ PACKAGE_NAME }}.spec --define "_sourcedir $(pwd)"
+
+build-dep-rocky:
+  sudo dnf build-dep {{ PACKAGE_NAME }}.spec
