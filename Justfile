@@ -17,5 +17,9 @@ srpm: verify
 build: verify
   rpmbuild -ba {{ PACKAGE_NAME }}.spec --define "_sourcedir $(pwd)"
 
-build-dep-rocky:
-  sudo dnf build-dep -y {{ PACKAGE_NAME }}.spec
+build-dep-fedora: build-dep-rocky-fedora
+
+build-dep-rocky: build-dep-rocky-fedora
+
+build-dep-rocky-fedora:
+    sudo dnf build-dep -y {{ PACKAGE_NAME }}.spec
