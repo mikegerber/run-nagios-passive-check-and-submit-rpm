@@ -5,7 +5,7 @@
 
 Name:           run-nagios-passive-check-and-submit
 Version:        0.1.6
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Run a Nagios passive check and submit its result via the Nagios CGI
 License:        UNKNOWN
 URL:            https://github.com/mikegerber/%{name}
@@ -18,6 +18,7 @@ BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-setuptools
 BuildRequires:  python%{python3_pkgversion}-wheel
 BuildRequires:  python%{python3_pkgversion}-pip
+BuildRequires:  python%{python3_pkgversion}-packaging
 
 %description
 Run a Nagios passive check and submit its result via the Nagios CGI.
@@ -36,6 +37,9 @@ Run a Nagios passive check and submit its result via the Nagios CGI.
 %{_bindir}/run-nagios-passive-check-and-submit
 
 %changelog
+* Sun Dec 06 2026 Mike Gerber <mike@mike-gerber.de> - 0.1.6-3
+- Add packaging BuildRequires to fix the build on Rocky 9
+
 * Sat Nov 07 2026 Mike Gerber <mike@mike-gerber.de> - 0.1.6-2
 - Rebuild for Python 3.12 on Rocky 8+9
 
