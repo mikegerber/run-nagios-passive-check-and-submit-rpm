@@ -1,4 +1,4 @@
-
+# Python 3.12 is the default on Rocky 10, use the same version on 8+9
 %if 0%{?rhel} == 8 || 0%{?rhel} == 9
 %global python3_pkgversion 3.12
 %endif
